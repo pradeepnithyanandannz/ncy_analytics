@@ -1,0 +1,30 @@
+version: 2
+
+models:
+
+  - name: fact_trip_weather
+
+    columns:
+
+      - name: trip_date
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_station
+
+    columns:
+
+      - name: station_id
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_date
+
+    columns:
+
+      - name: date_key
+        tests:
+          - unique
+          - not_null

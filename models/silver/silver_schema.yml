@@ -1,0 +1,43 @@
+version: 2
+
+models:
+
+  - name: stg_citibike_trips
+    description: Cleaned Citibike trip data.
+
+    columns:
+
+      - name: starttime
+        tests:
+          - not_null
+
+      - name: bikeid
+        tests:
+          - not_null
+
+      - name: gender
+        tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - Male
+                  - Female
+                  - Unknown
+
+      - name: birth_year
+        tests:
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: "birth_year >= 1900"
+
+  - name: stg_weather
+
+    columns:
+
+      - name: weather_timestamp
+        tests:
+          - not_null
+
+      - name: weather_main
+        tests:
+          - not_null

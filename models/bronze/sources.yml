@@ -1,0 +1,16 @@
+version: 2
+
+sources:
+  - name: bronze
+    database: NYC_BIKE_ANALYTICS
+    schema: BRONZE
+
+    tables:
+
+      - name: citibike_trips
+
+      - name: weather_raw
+        columns:
+          - name: DATA
+            tests:
+              - not_null
